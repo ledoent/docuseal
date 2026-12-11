@@ -6,6 +6,7 @@
     <style></style>
   </head>
   <body dir="<%= TextUtils.rtl?(yield) ? 'rtl' : 'auto' %>">
+    <%= render partial: 'shared/mailer_brand_header', locals: { account: @current_account } %>
     <%= yield %>
     <%= render partial: 'shared/mailer_attribution' %>
   </body>
