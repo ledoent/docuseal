@@ -1,0 +1,8 @@
+<% account = local_assigns[:account] %>
+<% logo_url = Branding.logo_url(account) %>
+<% name = Branding.name(account) %>
+<% if logo_url %>
+  <img src="<%= logo_url %>" alt="<%= name || account&.name %>" class="<%= local_assigns[:img_class] %>">
+<% elsif name %>
+  <span style="<%= "color: #{Branding.color}" if Branding.color %>"><%= name %></span>
+<% end %>

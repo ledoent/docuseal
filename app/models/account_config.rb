@@ -63,6 +63,7 @@ class AccountConfig < ApplicationRecord
   TEMPLATE_DATE_FORMATS_KEY = 'template_date_formats'
   TEMPLATE_BUILDER_AUTOSAVE_KEY = 'template_builder_autosave'
   POLICY_LINKS_KEY = 'policy_links'
+  COMPANY_LOGO_URL_KEY = 'company_logo_url'
   ENABLE_MCP_KEY = 'enable_mcp'
 
   EMAIL_VARIABLES = {
