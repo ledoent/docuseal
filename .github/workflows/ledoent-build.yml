@@ -1,0 +1,66 @@
+name: ledoent build (DocuSeal image → Zot)
+
+# Fork-owned, so nothing here collides with upstream's docker.yml on a rebase.
+# A tag like 3.4.2-meas.1 on the `meas` patch branch builds linux/amd64 and
+# pushes registry.hz.ledoweb.com/ledoent/docuseal:<tag>. Promotion to MEAS's
+# Artifact Registry is a separate `crane copy` after the image is tested
+# (the Plane pattern): Ledo's CI never writes to a client registry.
+#
+# Requires the ZOT_PUSH_PASSWORD secret (robot-push-ledoent, ledoent/**,
+# create+update, no delete). Upstream's docker.yml also matches these tags and
+# fails at Docker Hub login; disable it in the fork's Actions settings.
+on:
+  push:
+    tags:
+      - "*-meas.*"
+
+concurrency:
+  group: ledoent-build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE: registry.hz.ledoweb.com/ledoent/docuseal
+
+jobs:
+  build:
+    name: Build and push
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      # A tag must sit on the patch branch, so a stray tag on another branch
+      # (the kencove history, upstream master) never becomes an image.
+      - name: Tag is on the meas branch
+        run: |
+          git fetch --no-tags origin meas
+          git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD
+
+      # Shown in the app's footer and used for the Source link (AGPL §13).
+      - name: Create .version file
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: echo "$REF_NAME" > .version
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: registry.hz.ledoweb.com
+          username: robot-push-ledoent
+          password: ${{ secrets.ZOT_PUSH_PASSWORD }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.ref_name }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/ledoent/docuseal
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ github.ref_name }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
