@@ -1,0 +1,13 @@
+<% account = local_assigns[:account] %>
+<% if Branding.enabled?(account) %>
+  <% color = Branding.color %>
+  <% logo_url = Branding.logo_url(account) %>
+  <% name = Branding.name(account) || account&.name %>
+  <div style="<%= "border-top: 4px solid #{color}; " if color %>padding: 16px 0; margin-bottom: 16px;">
+    <% if logo_url %>
+      <img src="<%= logo_url %>" alt="<%= name %>" height="40" style="height: 40px; max-width: 200px; border: 0;">
+    <% else %>
+      <span style="font-size: 20px; font-weight: bold;<%= " color: #{color};" if color %>"><%= name %></span>
+    <% end %>
+  </div>
+<% end %>
