@@ -251,10 +251,12 @@ safeRegisterElement('template-builder', class extends HTMLElement {
       withStripe: this.dataset.withStripe !== 'false',
       withPaypal: this.dataset.withPaypal === 'true',
       isPaypalConnected: this.dataset.isPaypalConnected === 'true',
-      withFormula: this.dataset.withFormula === 'true',
+      // ledoent/docuseal fork: CE evaluates formulas and conditions at signing
+      // time already; these expose the builder UI unless a page opts out.
+      withFormula: this.dataset.withFormula !== 'false',
       withSendButton: this.dataset.withSendButton !== 'false',
       withSignYourselfButton: this.dataset.withSignYourselfButton !== 'false',
-      withConditions: this.dataset.withConditions === 'true',
+      withConditions: this.dataset.withConditions !== 'false',
       withDynamicDocuments: this.dataset.withDynamicDocuments === 'true',
       withGoogleDrive: this.dataset.withGoogleDrive === 'true',
       pagePreviewFormat: this.dataset.pagePreviewFormat || '.jpg',
