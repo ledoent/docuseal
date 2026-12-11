@@ -10,4 +10,5 @@
     <%= t('powered_by') %>
   <% end %>
   <a href="<%= Docuseal::PRODUCT_URL %><%= local_assigns[:link_path] %>" class="underline"><%= Docuseal.product_name %></a> - <%= t('open_source_documents_software') %>
+  · <a href="<%= ForkSource.url %>" class="underline" rel="noopener">Source</a>
 </div>
