@@ -724,6 +724,7 @@ import { IconInnerShadowTop, IconArrowsDiagonal, IconWritingSign, IconArrowsDiag
 import AppearsOn from './appears_on'
 import i18n from './i18n'
 import { sanitizeUrl } from '@braintree/sanitize-url'
+import { notifyEmbedder } from './embed'
 
 if (typeof URL.canParse !== 'function') {
   URL.canParse = function (url, base) {
@@ -1914,7 +1915,9 @@ export default {
         }
       }
 
-      if (this.completedRedirectUrl) {
+      const embedded = notifyEmbedder('docuseal:completed', { slug: this.submitterSlug })
+
+      if (this.completedRedirectUrl && !embedded) {
         window.location.href = sanitizeUrl(this.completedRedirectUrl)
       } else {
         this.$nextTick(() => {
