@@ -1,1 +1,5 @@
-<%= render 'shared/logo', width: 40, height: 40 %>
+<% if Branding.enabled?(@submission&.account) %>
+  <%= render 'shared/brand_logo', account: @submission&.account, img_class: 'max-h-10 max-w-40 object-contain' %>
+<% else %>
+  <%= render 'shared/logo', width: 40, height: 40 %>
+<% end %>
